@@ -1,0 +1,34 @@
+{% extends 'travel/base.html' %}
+{% block title %}{{ tour.name }} · {{ region.name }}{% endblock %}
+{% block content %}
+{% include 'travel/_flow.html' %}
+<section class="container sec pb-0"><div class="frame hero-art wide-art">{% if tour.image %}<img class="art" style="object-fit:cover" src="{{ tour.image.url }}" alt="{{ tour.name }}" loading="lazy">{% else %}{% include 'travel/_art.html' with kind=region.key %}{% endif %}<span class="tag lg">{{ tour.name }}</span></div></section>
+<section class="container sec detail">
+  <div class="main">
+    <p class="red b">{{ region.name }} · {{ tour.days }} өдөр · Бүлгийн аялал · Хөтөчтэй</p>
+    <p>{{ tour.description|default:"" }}</p>
+    <h2>Өдөр бүрийн хөтөлбөр</h2>
+    {% for d in tour.itinerary %}<div class="day"><i>{{ forloop.counter }}</i><span>{{ d }}</span></div>{% endfor %}
+    <h2>Зураг</h2>
+    <div class="gallery">
+      <div class="frame g1">{% include 'travel/_art.html' with kind=region.key %}</div>
+      <div class="frame g2">{% include 'travel/_art.html' with kind='tuv' %}</div>
+      <div class="frame g3">{% include 'travel/_art.html' with kind='taiga' %}</div>
+    </div>
+    <h2>Бичлэг</h2>
+    <div class="videos">
+      <div class="frame video">{% include 'travel/_art.html' with kind=region.key %}<span class="play"></span><em class="dur">02:14</em></div>
+      <div class="frame video">{% include 'travel/_art.html' with kind='khangai' %}<span class="play"></span><em class="dur">01:48</em></div>
+    </div>
+    <h2 id="reviews">Сэтгэгдэл {% if count %}<small class="muted">{{ avg|floatformat:1 }} ★ · {{ count }}</small>{% endif %}</h2>
+    {% for rv in reviews %}<div class="box mb-3"><p class="stars m-0">{{ rv.stars }}</p><p>{{ rv.text|truncatewords:60 }}</p><b>{{ rv.user.first_name|default:rv.user.username }}</b> <span class="muted">· {{ rv.created|date:"Y.m.d" }}</span></div>{% empty %}<p class="muted">Одоогоор сэтгэгдэл алга.</p>{% endfor %}
+    {% if user.is_authenticated %}<form method="post" action="{% url 'review_add' tour.pk %}" class="box paper-form">{% csrf_token %}<h3>Сэтгэгдэл үлдээх</h3>{% for f in review_form %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endfor %}<button class="btn-x ink">Илгээх</button></form>
+    {% else %}<p><a class="red b" href="{% url 'login' %}?next={{ request.path }}">Нэвтэрч</a> сэтгэгдэл үлдээнэ үү.</p>{% endif %}
+    {# Бодит бичлэг: <iframe src="https://www.youtube.com/embed/ВИДЕО_ID" allowfullscreen></iframe> #}
+  </div>
+  <aside class="side">
+    <div class="box"><small class="muted">эхлэх үнэ</small><div class="price big">{{ tour.price_fmt }}</div><a class="btn-x red lg w-100" href="{% url 'booking' %}?tour={{ tour.slug }}">Захиалах</a></div>
+    <div class="map-box mini">{% include 'travel/_map.html' with active=region.key labels='active' pin=region.pin %}</div>
+  </aside>
+</section>
+{% endblock %}

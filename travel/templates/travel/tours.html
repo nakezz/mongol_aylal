@@ -1,0 +1,14 @@
+{% extends 'travel/base.html' %}
+{% block title %}Аялал · Бүс нутгаа сонго{% endblock %}
+{% block content %}
+{% include 'travel/_flow.html' %}
+<section class="container sec">
+  <small class="eyebrow">Алхам 1</small><h1 class="h2x">Бүс нутгаа сонго</h1>
+  <form class="searchbar" action="{% url 'search' %}"><input name="q" placeholder="Аялал хайх..."><button class="btn-x ink">Хайх</button></form>
+  <div class="map-box">{% include 'travel/_map.html' with labels='all' %}</div>
+</section>
+<section class="container sec">
+  <h2>Эсвэл жагсаалтаас</h2>
+  <div class="grid-3">{% for r in REG_LIST %}<a class="frame card-x" href="{% url 'region' r.key %}">{% include 'travel/_art.html' with kind=r.key %}<span class="tag">{{ r.name }}</span></a>{% endfor %}</div>
+</section>
+{% endblock %}

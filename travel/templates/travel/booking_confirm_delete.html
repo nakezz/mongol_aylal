@@ -1,0 +1,8 @@
+{% extends 'travel/base.html' %}
+{% block title %}Захиалга устгах{% endblock %}
+{% block content %}
+<section class="container sec"><form method="post" class="box paper-form">{% csrf_token %}
+  <h2>Захиалга устгах уу?</h2><p>{{ object.tour.name }} · {{ object.date|date:"Y.m.d" }}</p>
+  <div class="d-flex gap-3"><button class="btn-x red">Тийм, устга</button><a class="btn-x" href="{% url 'my_bookings' %}">Болих</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+<svg viewBox="0 0 100 50" class="map" role="img" aria-label="Монгол орны бүс нутгууд">
+{% for r in REG_LIST %}{% if r.key != active %}<a href="{% url 'region' r.key %}"><polygon points="{{ r.pts }}" class="rg{% if active %} muted{% endif %}" style="--c:{{ r.color }}"><title>{{ r.name }}</title></polygon></a>{% endif %}{% endfor %}
+{% for r in REG_LIST %}{% if r.key == active %}<a href="{% url 'region' r.key %}"><polygon points="{{ r.pts }}" class="rg on" style="--c:{{ r.color }}"/></a>{% endif %}{% endfor %}
+{% for r in REG_LIST %}{% if labels == 'all' or r.key == active %}<text x="{{ r.lab.0 }}" y="{{ r.lab.1 }}" class="lab" text-anchor="middle">{{ r.name }}</text>{% endif %}{% endfor %}
+{% if pin %}<circle cx="{{ pin.0 }}" cy="{{ pin.1 }}" r="1.4" class="pin"/>{% endif %}
+</svg>

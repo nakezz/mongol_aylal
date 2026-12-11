@@ -1,0 +1,17 @@
+{% extends 'travel/base.html' %}
+{% block title %}Захиалга{% endblock %}
+{% block content %}
+<section class="container sec">
+  <h1 class="h2x">{% if object %}Захиалга засах{% else %}Захиалга{% endif %}</h1>
+  <div class="split wide">
+    <form method="post" class="box paper-form">{% csrf_token %}
+      <h2>Аялагчийн мэдээлэл</h2>
+      {% for f in form %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}{% endfor %}
+      <button class="btn-x red lg mt-3">{% if object %}Хадгалах{% else %}Захиалга илгээх{% endif %}</button>
+    </form>
+    <aside class="box side-sum"><h2>Захиалгын дүн</h2>
+      {% if sel %}<p><b>{{ sel.name }}</b><br><span class="muted">{{ sel.region.name }} · {{ sel.days }} өдөр</span></p><div class="row-x"><span>Нийт / хүн</span><b class="price big">{{ sel.price_fmt }}</b></div>
+      {% else %}<p class="muted">Аяллаа сонгоно уу.</p>{% endif %}</aside>
+  </div>
+</section>
+{% endblock %}

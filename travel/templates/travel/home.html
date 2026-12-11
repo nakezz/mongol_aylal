@@ -1,0 +1,34 @@
+{% extends 'travel/base.html' %}
+{% block content %}
+<section class="container hero">
+  <div>
+    <small class="eyebrow">Монгол · 2026</small>
+    <h1>Монголыг бүсээр нь нээ</h1>
+    <p class="lead">Алтайн мөнх цасаас Говийн элс хүртэл.</p>
+    <div class="d-flex flex-wrap gap-3"><a class="btn-x red lg" href="{% url 'tours' %}">Аяллаа сонгох</a><a class="btn-x line lg" href="#video">Видео үзэх</a></div>
+  </div>
+  <div class="frame hero-art">{% include 'travel/_art.html' with kind='altai' %}<span class="stamp">Нүүдэлчдийн орон</span></div>
+</section>
+<section class="container sec">
+  <small class="eyebrow">Газар нутаг</small><h2>Бүс нутгууд</h2>
+  <div class="grid-3">{% for r in REG_LIST %}<a class="frame card-x" href="{% url 'region' r.key %}">{% include 'travel/_art.html' with kind=r.key %}<span class="tag">{{ r.name }}</span></a>{% endfor %}</div>
+</section>
+<section class="container sec">
+  <small class="eyebrow">Нэг дор</small><h2>Үйлчилгээ</h2>
+    <a class="box svc" href="{% url 'services' %}"><i>З</i><h3>Зочид буудал</h3></a>
+    <a class="box svc" href="{% url 'services' %}"><i>Н</i><h3>Нислэг</h3></a>
+    <a class="box svc" href="{% url 'services' %}"><i>Ц</i><h3>Цаг агаар</h3></a>
+    <a class="box svc" href="{% url 'services' %}"><i>Д</i><h3>Дата сим</h3></a>
+  </div>
+</section>
+<section class="container sec" id="video">
+  <small class="eyebrow">Аялагчид</small><h2>Аялагчдын сэтгэгдэл</h2>
+  <div class="split">
+    <div class="frame video">{% include 'travel/_art.html' with kind='tuv' %}<span class="play"></span></div>
+    <div class="d-grid gap-4 align-content-start">
+      {% for rv in reviews %}<div class="box"><p class="stars">{{ rv.stars }}</p><p>{{ rv.text|truncatewords:25 }}</p><b>{{ rv.user.first_name|default:rv.user.username }}</b> <span class="muted">· {{ rv.tour.name }}</span></div>{% empty %}<div class="box"><p>Одоогоор сэтгэгдэл алга.</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="container sec"><div class="cta"><h2>Аяллаа төлөвлө</h2><a class="btn-x ink lg" href="{% url 'booking' %}">Захиалах</a></div></section>
+{% endblock %}

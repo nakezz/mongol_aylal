@@ -1,0 +1,17 @@
+{% extends 'travel/base.html' %}
+{% block title %}Бидний тухай{% endblock %}
+{% block content %}
+<section class="container sec">
+  <small class="eyebrow">Манай баг</small><h1 class="h2x">Бидний тухай</h1>
+  <div class="grid-4">
+    <div class="box tc"><i class="av" style="--c:#CBDDE5">Б</i><h3>Б. Ганбаатар</h3><p class="muted">Үүсгэн байгуулагч</p></div>
+    <div class="box tc"><i class="av" style="--c:#F2DDAE">Н</i><h3>Н. Сарнай</h3><p class="muted">Аяллын менежер</p></div>
+    <div class="box tc"><i class="av" style="--c:#DDE6C6">Д</i><h3>Д. Тэмүүлэн</h3><p class="muted">Ахлах хөтөч</p></div>
+    <div class="box tc"><i class="av" style="--c:#DAD6E6">О</i><h3>О. Анужин</h3><p class="muted">Үйлчилгээ</p></div>
+  </div>
+</section>
+<section class="container sec"><h2>Зураг</h2>
+  <div class="grid-4">{% for r in REG_LIST|slice:":4" %}<div class="frame sq">{% include 'travel/_art.html' with kind=r.key %}</div>{% endfor %}</div></section>
+<section class="container sec"><h2>Сэтгэгдэл</h2>
+  <div class="grid-3">{% for rv in reviews %}<div class="box"><p class="stars">{{ rv.stars }}</p><p>{{ rv.text|truncatewords:25 }}</p><b>{{ rv.user.first_name|default:rv.user.username }}</b> <span class="muted">· {{ rv.tour.name }}</span></div>{% empty %}<div class="box"><p>Одоогоор сэтгэгдэл алга.</p></div>{% endfor %}</div></section>
+{% endblock %}

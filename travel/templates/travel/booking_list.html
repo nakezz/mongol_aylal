@@ -1,0 +1,14 @@
+{% extends 'travel/base.html' %}
+{% block title %}Миний захиалга{% endblock %}
+{% block content %}
+<section class="container sec">
+  <h1 class="h2x">Миний захиалга</h1>
+  {% for b in bookings %}
+  <div class="box mb-4 bk-row">
+    <div><h3>{{ b.tour.name }}</h3><p class="m-0">{{ b.tour.region.name }} · {{ b.date|date:"Y.m.d" }} · {{ b.people }} хүн · <b class="price">{{ b.tour.price_fmt }}</b></p></div>
+    <div class="bk-actions"><a class="btn-x sm" href="{% url 'booking_edit' b.pk %}">Засах</a><a class="btn-x red sm" href="{% url 'booking_delete' b.pk %}">Устгах</a></div>
+  </div>
+  {% empty %}<p>Танд захиалга алга.</p>{% endfor %}
+  <a class="btn-x ink lg" href="{% url 'booking' %}">Шинэ захиалга</a>
+</section>
+{% endblock %}

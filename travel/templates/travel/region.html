@@ -1,0 +1,21 @@
+{% extends 'travel/base.html' %}
+{% block title %}{{ region.name }} · Аялал{% endblock %}
+{% block content %}
+{% include 'travel/_flow.html' %}
+<section class="container sec">
+  <small class="eyebrow">Алхам 2</small><h1 class="h2x">{{ region.name }} — аяллаа сонго</h1>
+  <div class="split wide">
+    <div class="frame hero-art">{% include 'travel/_art.html' with kind=region.key %}<span class="tag lg">{{ region.name }}</span></div>
+    <div class="map-box mini">{% include 'travel/_map.html' with active=region.key labels='active' %}</div>
+  </div>
+  <div class="chips"><b>Бусад бүс:</b>{% for r in REG_LIST %}{% if r.key != region.key %}<a href="{% url 'region' r.key %}">{{ r.name }}</a>{% endif %}{% endfor %}</div>
+</section>
+<section class="container sec">
+  <div class="grid-3">{% for t in tours %}
+    <a class="card-x box p0" href="{% url 'tour' region.key t.slug %}">
+      <div class="frame flat">{% include 'travel/_art.html' with kind=region.key %}</div>
+      <div class="p-4"><h3>{{ t.name }}</h3><p class="muted">{{ t.days }} өдөр · Бүлгийн аялал</p><div class="d-flex justify-content-between align-items-center"><b class="price">{{ t.price_fmt }}</b><span class="btn-x ink sm">Дэлгэрэнгүй</span></div></div>
+    </a>{% endfor %}
+  </div>
+</section>
+{% endblock %}

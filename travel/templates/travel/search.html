@@ -1,0 +1,18 @@
+{% extends 'travel/base.html' %}
+{% block title %}Аялал хайх{% endblock %}
+{% block content %}
+<section class="container sec">
+  <h1 class="h2x">Аялал хайх</h1>
+  <form class="searchbar" method="get" action="{% url 'search' %}">
+    <input name="q" value="{{ q }}" placeholder="Аяллын нэр, бүс...">
+    <select name="region"><option value="">Бүх бүс</option>{% for r in REG_LIST %}<option value="{{ r.key }}" {% if r.key == reg %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select>
+    <select name="sort"><option value="">Эрэмбэ</option><option value="price" {% if sort == 'price' %}selected{% endif %}>Үнэ ↑</option><option value="-price" {% if sort == '-price' %}selected{% endif %}>Үнэ ↓</option><option value="days" {% if sort == 'days' %}selected{% endif %}>Өдөр</option></select>
+    <button class="btn-x ink">Хайх</button>
+  </form>
+  <p class="muted">{{ tours|length }} аялал олдлоо</p>
+  <div class="grid-3">{% for t in tours %}
+    <a class="card-x box p0" href="{% url 'tour' t.region.key t.slug %}"><div class="frame flat">{% include 'travel/_art.html' with kind=t.region.key %}<span class="tag">{{ t.region.name }}</span></div>
+      <div class="p-4"><h3>{{ t.name }}</h3><p class="muted">{{ t.days }} өдөр</p><b class="price">{{ t.price_fmt }}</b></div></a>
+  {% empty %}<p>Тохирох аялал олдсонгүй.</p>{% endfor %}</div>
+</section>
+{% endblock %}

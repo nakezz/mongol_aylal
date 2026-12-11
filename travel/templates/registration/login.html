@@ -1,0 +1,14 @@
+{% extends 'travel/base.html' %}
+{% block title %}Нэвтрэх{% endblock %}
+{% block content %}
+<section class="container sec"><div class="split wide">
+  <div class="frame hero-art">{% include 'travel/_art.html' with kind='khangai' %}<span class="tag lg">Тавтай морил</span></div>
+  <form method="post" class="box paper-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <div class="tabs"><a class="on" href="{% url 'login' %}">Нэвтрэх</a><a href="{% url 'register' %}">Бүртгүүлэх</a></div>
+    <h2>Нэвтрэх</h2>
+    {{ form.non_field_errors }}
+    {% for f in form %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endfor %}
+    <button class="btn-x red lg w-100 mt-3">Нэвтрэх</button>
+  </form>
+</div></section>
+{% endblock %}

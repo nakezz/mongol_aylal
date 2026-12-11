@@ -1,0 +1,12 @@
+<div class="container flow">
+  <nav class="crumbs">
+    <a href="{% url 'tours' %}">Аялал</a>
+    {% if region %}<span>›</span>{% if tour %}<a href="{% url 'region' region.key %}">{{ region.name }}</a>{% else %}<b>{{ region.name }}</b>{% endif %}{% endif %}
+    {% if tour %}<span>›</span><b>{{ tour.name }}</b>{% endif %}
+  </nav>
+  <ol class="steps">
+    <li class="{% if step == 1 %}on{% elif step > 1 %}done{% endif %}"><i>1</i>Бүс нутаг</li>
+    <li class="{% if step == 2 %}on{% elif step > 2 %}done{% endif %}"><i>2</i>Аялал</li>
+    <li class="{% if step == 3 %}on{% endif %}"><i>3</i>Дэлгэрэнгүй</li>
+  </ol>
+</div>
